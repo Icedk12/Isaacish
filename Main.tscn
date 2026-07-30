@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://6ct1sbghcrg1"]
+
+[ext_resource type="PackedScene" uid="uid://ckkt226vtl2af" path="res://scenes/world/generation/templates/Level.tscn" id="1_glv2v"]
+[ext_resource type="PackedScene" uid="uid://cyor4kt5shvar" path="res://scenes/characters/player/Player.tscn" id="2_uu6xs"]
+[ext_resource type="LabelSettings" uid="uid://tm6jlb8dxa1p" path="res://assets/fonts/Ground.tres" id="3_fos0i"]
+[ext_resource type="SpriteFrames" uid="uid://df52wrs1fsb5s" path="res://assets/sprites/frames/UIBorder.tres" id="3_r0du0"]
+[ext_resource type="Shader" uid="uid://bu5unx3400foe" path="res://assets/resources/shaders/CircularBlack.gdshader" id="4_cm0pq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fos0i"]
+shader = ExtResource("4_cm0pq")
+shader_parameter/blackness = 0.0
+shader_parameter/edge_softness = 0.0010000000475
+
+[node name="Main" type="Node2D" unique_id=381468238]
+
+[node name="Level" parent="." unique_id=1962031212 instance=ExtResource("1_glv2v")]
+room_width_pixels = 440
+room_height_pixels = 290
+
+[node name="Player" parent="." unique_id=1429045698 instance=ExtResource("2_uu6xs")]
+position = Vector2(220, 135)
+
+[node name="Border" type="AnimatedSprite2D" parent="." unique_id=1506983308]
+visible = false
+position = Vector2(220, 145)
+sprite_frames = ExtResource("3_r0du0")
+animation = &"garden"
+
+[node name="Camera" type="Camera2D" parent="." unique_id=1098205594]
+position = Vector2(220, 145)
+zoom = Vector2(3.9, 3.9)
+
+[node name="Vignette" type="ColorRect" parent="Camera" unique_id=521511003]
+visible = false
+material = SubResource("ShaderMaterial_fos0i")
+offset_left = -287.0
+offset_top = -177.0
+offset_right = 285.0
+offset_bottom = 178.0
+color = Color(0, 0.07450981, 0.043137256, 1)
+
+[node name="Label" type="Label" parent="Camera" unique_id=1096248433]
+offset_left = 137.0
+offset_top = 113.0
+offset_right = 243.0
+offset_bottom = 136.0
+text = "End Rooms :"
+label_settings = ExtResource("3_fos0i")
+
+[node name="SeedLabel" type="Label" parent="Camera" unique_id=1366025311]
+offset_left = 137.0
+offset_top = 90.0
+offset_right = 243.0
+offset_bottom = 113.0
+text = "Seed :"
+label_settings = ExtResource("3_fos0i")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1051246115]
+color = Color(0.5569533, 0.55695295, 0.556953, 1)

@@ -1,0 +1,8 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://tm6jlb8dxa1p"]
+
+[ext_resource type="FontFile" uid="uid://ciwiwyliypybs" path="res://assets/fonts/Pixelta.ttf" id="1_fcp6o"]
+
+[resource]
+font = ExtResource("1_fcp6o")
+shadow_size = 5
+shadow_color = Color(0, 0, 0, 0.0627451)
